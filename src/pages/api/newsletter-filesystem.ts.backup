@@ -1,0 +1,124 @@
+import type { APIRoute } from 'astro';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { join } from 'path';
+
+const DATA_DIR = join(process.cwd(), 'data');
+const SUBSCRIBERS_FILE = join(DATA_DIR, 'subscribers.json');
+
+interface Subscriber {
+  email: string;
+  subscribedAt: string;
+  source: string;
+}
+
+function ensureDataFileExists() {
+  if (!existsSync(DATA_DIR)) {
+    mkdirSync(DATA_DIR, { recursive: true });
+  }
+  if (!existsSync(SUBSCRIBERS_FILE)) {
+    writeFileSync(SUBSCRIBERS_FILE, JSON.stringify({ subscribers: [] }, null, 2));
+  }
+}
+
+function getSubscribers(): Subscriber[] {
+  ensureDataFileExists();
+  const data = JSON.parse(readFileSync(SUBSCRIBERS_FILE, 'utf-8'));
+  return data.subscribers || [];
+}
+
+function saveSubscribers(subscribers: Subscriber[]) {
+  ensureDataFileExists();
+  writeFileSync(SUBSCRIBERS_FILE, JSON.stringify({ subscribers }, null, 2));
+}
+
+function validateEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+export const POST: APIRoute = async ({ request }) => {
+  try {
+    const body = await request.json();
+    const { email } = body;
+
+    // Validation
+    if (!email || typeof email !== 'string') {
+      return new Response(
+        JSON.stringify({ error: 'Email es requerido' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!validateEmail(normalizedEmail)) {
+      return new Response(
+        JSON.stringify({ error: 'Email inválido' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Check if already subscribed
+    const subscribers = getSubscribers();
+    const existingSubscriber = subscribers.find(s => s.email === normalizedEmail);
+
+    if (existingSubscriber) {
+      return new Response(
+        JSON.stringify({ error: 'Este email ya está suscrito' }),
+        { status: 409, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Add new subscriber
+    const newSubscriber: Subscriber = {
+      email: normalizedEmail,
+      subscribedAt: new Date().toISOString(),
+      source: 'website'
+    };
+
+    subscribers.push(newSubscriber);
+    saveSubscribers(subscribers);
+
+    console.log(`✅ Nueva suscripción: ${normalizedEmail} (Total: ${subscribers.length})`);
+
+    return new Response(
+      JSON.stringify({ 
+        success: true, 
+        message: 'Suscripción exitosa',
+        count: subscribers.length
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+
+  } catch (error) {
+    console.error('Newsletter API error:', error);
+    return new Response(
+      JSON.stringify({ error: 'Error del servidor' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+};
+
+export const GET: APIRoute = async () => {
+  try {
+    const subscribers = getSubscribers();
+    
+    return new Response(
+      JSON.stringify({ 
+        count: subscribers.length,
+        message: `${subscribers.length} suscriptores en la lista de espera`,
+        subscribers: subscribers.map(s => ({ 
+          email: s.email, 
+          subscribedAt: s.subscribedAt 
+        }))
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  } catch (error) {
+    console.error('Newsletter API error:', error);
+    return new Response(
+      JSON.stringify({ error: 'Error del servidor' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+};

@@ -1,0 +1,52 @@
+---
+import NewsletterForm from './NewsletterForm.astro';
+---
+
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 py-24 overflow-hidden">
+  <!-- Fondo degradado warm -->
+  <div class="absolute inset-0 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950 z-0"></div>
+  <!-- Grano de textura sutil -->
+  <div class="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E')] z-0"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-8">
+    <!-- Badge -->
+    <span class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-sm font-medium px-4 py-1.5 rounded-full">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+      Lista de espera abierta
+    </span>
+
+    <!-- Headline -->
+    <h1 class="font-display text-5xl md:text-7xl font-black text-stone-50 leading-[1.05] tracking-tight">
+      Viaja mejor.<br />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">Decide con datos.</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-lg md:text-xl text-stone-400 max-w-2xl leading-relaxed">
+      La newsletter semanal que analiza <strong class="text-stone-200 font-medium">cuándo volar más barato</strong>, 
+      dónde ir antes de que todo el mundo lo descubra y cómo planificar cada viaje en 45 minutos — 
+      con datos reales, no opiniones de blog.
+    </p>
+
+    <!-- Formulario Beehiiv (placeholder — sustituir por embed real) -->
+    <NewsletterForm buttonText="Unirse gratis" variant="hero" />
+
+    <!-- Social proof -->
+    <div class="flex items-center gap-3 text-stone-500 text-sm">
+      <div class="flex -space-x-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-stone-950"></div>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-stone-400 to-stone-600 border-2 border-stone-950"></div>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-amber-600 border-2 border-stone-950"></div>
+      </div>
+      <span>Únete a los primeros viajeros en la lista</span>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-stone-600 text-xs animate-bounce">
+    <span>Descubre más</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+</section>

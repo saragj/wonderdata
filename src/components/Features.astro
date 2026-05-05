@@ -1,0 +1,62 @@
+---
+const features = [
+  {
+    icon: "📊",
+    title: "Datos propios, no copypaste",
+    description:
+      "Cada insight viene de un análisis real. Scripts propios, APIs de vuelos y metodología transparente. Citamos la fuente, siempre.",
+    detail: "Skyscanner API · Aviasales · Google Flights · Python",
+  },
+  {
+    icon: "🚁",
+    title: "Fotografía y vídeo de dron exclusivo",
+    description:
+      "El contenido visual que ves es nuestro. Sin stock photos, sin imágenes recicladas. Cada destino que analizamos, lo visitamos y lo grabamos.",
+    detail: "DJI Mini 4 Pro · Lightroom · DaVinci Resolve",
+  },
+  {
+    icon: "🧠",
+    title: "Tono analítico, no aspiracional",
+    description:
+      "No vendemos sueños ni lifestyle. Explicamos por qué un destino sale a cuenta, con números. Para viajeros que piensan antes de reservar.",
+    detail: "Sin patrocinios ocultos · Sin opinión sin respaldo",
+  },
+];
+---
+
+<section class="py-24 px-6 bg-stone-900">
+  <div class="max-w-5xl mx-auto">
+    <!-- Encabezado -->
+    <div class="text-center mb-16">
+      <p class="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-4">Por qué Wonderdata</p>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-stone-50 leading-tight">
+        Lo que nos hace diferentes
+      </h2>
+    </div>
+
+    <!-- Features grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {
+        features.map((f) => (
+          <div class="flex flex-col gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl">
+              {f.icon}
+            </div>
+            <div>
+              <h3 class="text-stone-50 font-bold text-xl mb-3">{f.title}</h3>
+              <p class="text-stone-400 text-base leading-relaxed mb-4">{f.description}</p>
+              <p class="text-amber-600 text-xs font-medium">{f.detail}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Separador con quote -->
+    <div class="mt-20 border-t border-stone-800 pt-16 text-center">
+      <blockquote class="font-display text-2xl md:text-3xl font-bold text-stone-300 max-w-2xl mx-auto leading-snug italic">
+        "Los blogs de viaje te venden destinos. Nosotros te damos el análisis para decidir si merecen la pena."
+      </blockquote>
+    </div>
+  </div>
+</section>

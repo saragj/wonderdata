@@ -1,0 +1,99 @@
+---
+interface Props {
+  buttonText?: string;
+  variant?: 'hero' | 'cta';
+}
+
+const { buttonText = 'Unirse gratis', variant = 'hero' } = Astro.props;
+const formId = `newsletter-form-${variant}`;
+---
+
+<div class="w-full max-w-md newsletter-form-container">
+  <form id={formId} class="flex flex-col gap-3">
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input
+        type="email"
+        name="email"
+        placeholder="tu@email.com"
+        required
+        class="flex-1 bg-stone-800/80 border border-stone-700 text-stone-100 placeholder-stone-500 rounded-xl px-5 py-4 text-base focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
+      />
+      <button
+        type="submit"
+        class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-7 py-4 rounded-xl text-base transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {buttonText}
+      </button>
+    </div>
+    
+    <!-- Messages -->
+    <div id={`${formId}-message`} class="hidden text-sm text-center py-2 px-4 rounded-lg"></div>
+    
+    <p class="text-xs text-stone-600 text-center">Sin spam. Un email semanal. Baja cuando quieras.</p>
+  </form>
+</div>
+
+<script define:vars={{ formId }}>
+  const form = document.getElementById(formId);
+  const messageDiv = document.getElementById(`${formId}-message`);
+  const submitButton = form.querySelector('button[type="submit"]');
+  const emailInput = form.querySelector('input[name="email"]');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const email = emailInput.value.trim();
+    
+    // Basic validation
+    if (!email || !email.includes('@')) {
+      showMessage('Por favor ingresa un email válido', 'error');
+      return;
+    }
+
+    // Disable form
+    submitButton.disabled = true;
+    submitButton.textContent = 'Enviando...';
+
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showMessage('¡Genial! Ya estás en la lista de espera 🎉', 'success');
+        emailInput.value = '';
+      } else {
+        showMessage(data.error || 'Algo salió mal. Intenta de nuevo.', 'error');
+      }
+    } catch (error) {
+      showMessage('Error de conexión. Intenta de nuevo.', 'error');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = submitButton.getAttribute('data-original-text') || 'Unirse gratis';
+    }
+  });
+
+  // Store original button text
+  submitButton.setAttribute('data-original-text', submitButton.textContent);
+
+  function showMessage(text, type) {
+    messageDiv.textContent = text;
+    messageDiv.className = `text-sm text-center py-2 px-4 rounded-lg ${
+      type === 'success' 
+        ? 'bg-green-500/10 border border-green-500/30 text-green-400' 
+        : 'bg-red-500/10 border border-red-500/30 text-red-400'
+    }`;
+    messageDiv.classList.remove('hidden');
+    
+    // Hide message after 5 seconds
+    setTimeout(() => {
+      messageDiv.classList.add('hidden');
+    }, 5000);
+  }
+</script>

@@ -1,0 +1,86 @@
+---
+const sections = [
+  {
+    tag: "📊 Dato de la semana",
+    title: "Volar a Lisboa: el análisis de 2 años",
+    body: "Los martes de octubre son un 38% más baratos que los viernes de agosto en la misma ruta Madrid–Lisboa. Fuente: 24 meses de datos de Skyscanner + Aviasales.",
+    accent: true,
+  },
+  {
+    tag: "✈️ Destino infravalorado",
+    title: "Georgia (el país): por qué nadie habla de esto",
+    body: "Tbilisi ofrece el mismo nivel de experiencia que Praga o Budapest a un 60% menos de coste. Vuelos directos desde Madrid por 89€ ida y vuelta en temporada media.",
+    accent: false,
+  },
+  {
+    tag: "🗺️ Ruta optimizada",
+    title: "Japón en 10 días: itinerario real con costes",
+    body: "Tokio → Kioto → Osaka. Presupuesto total incluyendo vuelo, alojamiento y comida: 1.340€ por persona. Desglose completo con herramientas usadas.",
+    accent: false,
+  },
+  {
+    tag: "📸 Visual de la semana",
+    title: "Amanecer sobre los arrozales de Bali",
+    body: "Drone DJI Mini 4 Pro. 5:47am. Ubud, Indonesia. El tipo de toma que no sale en ningún banco de imágenes porque la hacemos nosotros.",
+    accent: false,
+  },
+];
+---
+
+<section class="py-24 px-6 bg-gradient-to-b from-stone-950 to-stone-900">
+  <div class="max-w-5xl mx-auto">
+    <!-- Encabezado -->
+    <div class="text-center mb-16">
+      <p class="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-4">Qué recibirás</p>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-stone-50 leading-tight">
+        Cada semana, en tu bandeja
+      </h2>
+      <p class="text-stone-400 mt-4 text-lg max-w-xl mx-auto">
+        Un número semanal con estructura fija. Sin relleno, sin publicidad disfrazada.
+      </p>
+    </div>
+
+    <!-- Mockup newsletter -->
+    <div class="bg-stone-900 border border-stone-700 rounded-3xl overflow-hidden shadow-2xl shadow-stone-950/50 max-w-2xl mx-auto">
+      <!-- Email header bar -->
+      <div class="bg-stone-800 border-b border-stone-700 px-6 py-4 flex items-center gap-3">
+        <div class="flex gap-1.5">
+          <div class="w-3 h-3 rounded-full bg-stone-600"></div>
+          <div class="w-3 h-3 rounded-full bg-stone-600"></div>
+          <div class="w-3 h-3 rounded-full bg-stone-600"></div>
+        </div>
+        <div class="flex-1 bg-stone-700 rounded-md h-6 mx-4 flex items-center px-3">
+          <span class="text-stone-400 text-xs">De: hola@wonderdata.es — Asunto: Lisboa en octubre: −38%</span>
+        </div>
+      </div>
+
+      <!-- Newsletter header -->
+      <div class="px-8 pt-8 pb-4 border-b border-stone-800">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-xl font-black text-amber-400">Wonderdata</span>
+          <span class="text-stone-600 text-xs">Nº 14 · Martes, 7 oct 2025</span>
+        </div>
+      </div>
+
+      <!-- Sections -->
+      <div class="divide-y divide-stone-800">
+        {
+          sections.map((s) => (
+            <div class={`px-8 py-6 ${s.accent ? "bg-amber-500/5" : ""}`}>
+              <span class={`text-xs font-semibold uppercase tracking-widest ${s.accent ? "text-amber-400" : "text-stone-500"}`}>
+                {s.tag}
+              </span>
+              <h3 class="text-stone-100 font-semibold text-base mt-1 mb-2">{s.title}</h3>
+              <p class="text-stone-400 text-sm leading-relaxed">{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Footer del email -->
+      <div class="px-8 py-5 bg-stone-800/50 text-center">
+        <p class="text-stone-600 text-xs">Esto es solo una muestra. El número real tiene más datos y análisis.</p>
+      </div>
+    </div>
+  </div>
+</section>

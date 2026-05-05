@@ -1,0 +1,54 @@
+---
+const stats = [
+  {
+    icon: "✈️",
+    stat: "78%",
+    claim: "de viajeros compra el vuelo en el momento equivocado",
+    detail:
+      "Comprar con 6-8 semanas de antelación puede ahorrar hasta un 40% en rutas europeas. Casi nadie lo hace porque nadie les enseña los datos.",
+  },
+  {
+    icon: "📝",
+    stat: "9 de 10",
+    claim: "blogs de viaje están patrocinados por lo que te recomiendan",
+    detail:
+      "El destino 'top 10' del artículo que leíste probablemente lleva una comisión de afiliado. Nosotros solo publicamos lo que dice el análisis.",
+  },
+  {
+    icon: "⏱️",
+    stat: "7 horas",
+    claim: "es lo que tarda el viajero medio en planificar un viaje",
+    detail:
+      "Con el sistema correcto de datos y herramientas, el mismo proceso se puede hacer en 45 minutos. Te lo enseñamos cada semana.",
+  },
+];
+---
+
+<section class="py-24 px-6 bg-stone-950">
+  <div class="max-w-5xl mx-auto">
+    <!-- Encabezado -->
+    <div class="text-center mb-16">
+      <p class="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-4">El problema</p>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-stone-50 leading-tight">
+        Lo que los blogs de viaje<br />
+        <span class="text-stone-400">no te van a contar</span>
+      </h2>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        stats.map((item) => (
+          <div class="group bg-stone-900 border border-stone-800 hover:border-amber-500/30 rounded-2xl p-8 flex flex-col gap-5 transition-all hover:bg-stone-900/80">
+            <span class="text-4xl">{item.icon}</span>
+            <div>
+              <span class="font-display text-5xl font-black text-amber-400">{item.stat}</span>
+            </div>
+            <p class="text-stone-200 font-semibold text-lg leading-snug">{item.claim}</p>
+            <p class="text-stone-500 text-sm leading-relaxed">{item.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
